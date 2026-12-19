@@ -63,6 +63,7 @@ class CompactWifiBoardLCD : public WifiBoard {
 private:
  
     Button boot_button_;
+    Button touch_button_;
     LcdDisplay* display_;
 
     void InitializeSpi() {
@@ -123,6 +124,9 @@ private:
     }
 
     void InitializeButtons() {
+                touch_button_.OnClick([this]() {
+            Application::GetInstance().ToggleChatState();
+        });
         boot_button_.OnClick([this]() {
             auto& app = Application::GetInstance();
             if (app.GetDeviceState() == kDeviceStateStarting) {
@@ -140,7 +144,8 @@ private:
 
 public:
     CompactWifiBoardLCD() :
-        boot_button_(BOOT_BUTTON_GPIO) {
+                boot_button_(BOOT_BUTTON_GPIO),
+        touch_button_(TOUCH_BUTTON_GPIO, true) {
         InitializeSpi();
         InitializeLcdDisplay();
         InitializeButtons();
